@@ -1,3 +1,5 @@
+import { WeekView, UserSelector } from '../features/availability/components';
+
 type Route = 'home' | 'availability';
 
 interface RoutesProps {
@@ -9,18 +11,27 @@ export function Routes({ currentRoute, setCurrentRoute }: RoutesProps) {
   switch (currentRoute) {
     case 'home':
       return (
-        <div>
+        <div className="home-page">
           <h1>Meeting Slot Demo</h1>
-          <button onClick={() => setCurrentRoute('availability')}>
-            Go to Availability
+          <p className="home-subtitle">
+            Find the perfect meeting time — no collisions, no hassle.
+          </p>
+          <button className="primary-btn" onClick={() => setCurrentRoute('availability')}>
+            View Availability
           </button>
         </div>
       );
     case 'availability':
       return (
-        <div>
-          <h1>Availability</h1>
-          <button onClick={() => setCurrentRoute('home')}>Back to Home</button>
+        <div className="availability-page">
+          <header className="availability-header">
+            <button className="back-btn" onClick={() => setCurrentRoute('home')}>
+              &larr; Back
+            </button>
+            <h1>Weekly Availability</h1>
+          </header>
+          <UserSelector />
+          <WeekView />
         </div>
       );
     default:
