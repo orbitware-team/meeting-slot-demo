@@ -2,6 +2,58 @@
 
 A calendar booking app that allows users to input availability and have the system propose valid meeting slots for multiple people without collisions.
 
+## Local Booking Feature
+
+The demo now includes a local booking functionality that allows users to reserve available time slots. This is a simulated booking system for demonstration purposes.
+
+### Booking Features
+
+- **Manual Slot Selection**: Click on any available time slot to book it
+- **Automatic Booking**: Use the "Book first available slot" button to automatically reserve the earliest available time
+- **Minimum Advance Booking**: All bookings require at least 1 hour advance notice
+- **Visual Feedback**: Booked slots appear distinct from pre-existing busy intervals
+- **Session-Based**: Bookings are stored locally and persist only during the current session
+- **Multi-Participant Ready**: The booking data model is designed to support multiple participants in future versions
+
+### Booking Rules
+
+- **Minimum Advance Notice**: Slots cannot be booked if they start less than 1 hour from the current time
+- **Time Zone Aware**: All booking calculations respect the user's configured time zone
+- **Visual Distinction**: Booked slots (blue) are visually distinct from demo busy intervals (red) and available slots (green)
+- **Slot Validation**: Slots that don't meet the minimum advance requirement appear disabled and cannot be selected
+
+### Booking Data Model
+
+The booking system uses an extensible data model that can evolve to support multi-participant meetings:
+
+```typescript
+type Booking = {
+  id: string;
+  participantIds: string[];  // Array to support multiple participants
+  start: string;              // ISO 8601 timestamp
+  end: string;                // ISO 8601 timestamp
+  status: "confirmed";
+  source: "local-demo";       // Indicates this is a local booking
+};
+```
+
+### Current Limitations
+
+- Bookings exist only during the current browser session (no persistence)
+- No Google Calendar write integration
+- No backend or authentication
+- No email invitations
+- Single participant booking only (UI for multi-participant selection not yet implemented)
+
+### Future Enhancements
+
+The booking system is designed to evolve with:
+- Multi-participant meeting booking
+- Google Calendar write API integration
+- Backend persistence
+- Email notifications and invitations
+- Recurring meeting support
+
 ## Project Structure
 
 ```
@@ -15,6 +67,19 @@ src/
       availability.types.ts
       availabilityEngine.ts      # Pure business logic for slot finding
       availabilityEngine.test.ts
+      hooks/
+        useAvailability.ts       # React hook for availability calculations
+        useAvailability.test.ts  # Tests for availability hook
+    booking/
+      booking.types.ts            # Booking type definitions
+      bookingContext.ts           # Booking React context
+      BookingProvider.tsx         # Booking state management
+      useBookings.ts              # React hook for booking operations
+      bookingUtils.ts             # Booking utility functions
+      bookingUtils.test.ts        # Tests for booking utilities
+      BookingProvider.test.tsx    # Tests for booking provider
+      components/
+        BookingDialog.tsx         # Booking confirmation dialog
     participants/
       participants.types.ts
     googleCalendar/
@@ -122,3 +187,7 @@ npm run build
 - Add calendar availability import
 - Build UI components for availability management
 - Add participant management features
+- Implement multi-participant booking UI
+- Add backend persistence for bookings
+- Implement email notifications and invitations
+- Add recurring meeting support

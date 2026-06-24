@@ -32,6 +32,19 @@ export interface TranslationMessages {
     busy: string;
     availableSlots: string;
     availableSlot: string;
+    bookFirstSlot: string;
+    noAvailableSlots: string;
+    bookingSuccess: string;
+    bookingCancelled: string;
+    bookingsCleared: string;
+    confirmBooking: string;
+    cancel: string;
+    book: string;
+    selectedSlot: string;
+    duration: string;
+    timezone: string;
+    clearBookings: string;
+    booked: string;
   };
 
   // Days
