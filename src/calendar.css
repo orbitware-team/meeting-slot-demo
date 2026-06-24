@@ -323,6 +323,50 @@
   white-space: nowrap;
 }
 
+/* ── Language selector ─────────────────────────── */
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.language-selector__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.language-selector__options {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.locale-btn {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  cursor: pointer;
+  color: var(--text-h);
+  transition: all 0.15s;
+  min-width: 32px;
+}
+
+.locale-btn:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.locale-btn--active {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
 /* ── Responsive ───────────────────────────────── */
 @media (max-width: 700px) {
   .availability-page {

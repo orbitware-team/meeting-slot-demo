@@ -1,11 +1,13 @@
 import { useUser } from '../../users/useUser';
+import { useTranslations } from '../../../shared/i18n';
 
 export function UserSelector() {
   const { currentUser, setCurrentUser, demoProfiles, guestProfile } = useUser();
+  const t = useTranslations();
 
   return (
     <div className="user-selector">
-      <span className="user-selector__label">Viewing as:</span>
+      <span className="user-selector__label">{t.user.viewingAs}</span>
       <div className="user-selector__options">
         <ProfileButton
           profile={guestProfile}
@@ -32,6 +34,8 @@ interface ProfileButtonProps {
 }
 
 function ProfileButton({ profile, isActive, onClick }: ProfileButtonProps) {
+  const t = useTranslations();
+  const displayName = profile.id === 'guest' ? t.user.guest : profile.name;
   return (
     <button
       className={`profile-btn ${isActive ? 'profile-btn--active' : ''}`}
@@ -39,7 +43,7 @@ function ProfileButton({ profile, isActive, onClick }: ProfileButtonProps) {
       aria-pressed={isActive}
     >
       <span className="profile-btn__avatar">{profile.avatar}</span>
-      <span className="profile-btn__name">{profile.name}</span>
+      <span className="profile-btn__name">{displayName}</span>
     </button>
   );
 }

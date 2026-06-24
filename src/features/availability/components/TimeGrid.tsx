@@ -1,5 +1,6 @@
 import type { DemoProfile } from '../../users/user.types';
 import { parseTime } from '../../../shared/time/timeUtils';
+import { useLocale, formatHour } from '../../../shared/i18n';
 
 interface TimeGridProps {
   user: DemoProfile;
@@ -8,6 +9,7 @@ interface TimeGridProps {
 export function TimeGrid({ user }: TimeGridProps) {
   const { hours: startH } = parseTime(user.workingHours.start);
   const { hours: endH } = parseTime(user.workingHours.end);
+  const { locale } = useLocale();
 
   const hours: number[] = [];
   for (let h = startH; h <= endH; h++) {
@@ -18,16 +20,9 @@ export function TimeGrid({ user }: TimeGridProps) {
     <div className="time-grid-labels">
       {hours.map((h) => (
         <div key={h} className="time-label">
-          <span>{formatHour(h)}</span>
+          <span>{formatHour(h, locale)}</span>
         </div>
       ))}
     </div>
   );
-}
-
-function formatHour(hour: number): string {
-  if (hour === 0) return '12 AM';
-  if (hour < 12) return `${hour} AM`;
-  if (hour === 12) return '12 PM';
-  return `${hour - 12} PM`;
 }

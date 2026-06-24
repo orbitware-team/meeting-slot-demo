@@ -3,32 +3,35 @@ import { useUser } from '../../users/useUser';
 import { useAvailability } from '../hooks/useAvailability';
 import { DayColumn } from './DayColumn';
 import { TimeGrid } from './TimeGrid';
+import { useTranslations, useLocale, formatWeekLabel } from '../../../shared/i18n';
 
 export function WeekView() {
   const { currentUser } = useUser();
   const [weekOffset, setWeekOffset] = useState(0);
   const { days, slotsByDay, allSlots } = useAvailability(currentUser, weekOffset);
+  const t = useTranslations();
+  const { locale } = useLocale();
 
-  const weekLabel = formatWeekLabel(days);
+  const weekLabel = formatWeekLabel(days, locale);
 
   return (
     <div className="week-view">
       <div className="week-view__header">
-        <button className="week-nav-btn" onClick={() => setWeekOffset((o) => o - 1)} aria-label="Previous week">
+        <button className="week-nav-btn" onClick={() => setWeekOffset((o) => o - 1)} aria-label={t.calendar.previousWeek}>
           &larr;
         </button>
         <div className="week-view__title">
           <h2>{weekLabel}</h2>
           <p className="week-view__summary">
-            {allSlots.length} available slot{allSlots.length !== 1 ? 's' : ''} this week
+            {allSlots.length} {allSlots.length !== 1 ? t.calendar.availableSlots : t.calendar.availableSlot}
           </p>
         </div>
-        <button className="week-nav-btn" onClick={() => setWeekOffset((o) => o + 1)} aria-label="Next week">
+        <button className="week-nav-btn" onClick={() => setWeekOffset((o) => o + 1)} aria-label={t.calendar.nextWeek}>
           &rarr;
         </button>
         {weekOffset !== 0 && (
           <button className="week-nav-btn week-nav-btn--today" onClick={() => setWeekOffset(0)}>
-            Today
+            {t.calendar.today}
           </button>
         )}
       </div>
@@ -50,17 +53,4 @@ export function WeekView() {
       </div>
     </div>
   );
-}
-
-function formatWeekLabel(days: Date[]): string {
-  if (days.length === 0) return '';
-  const first = days[0];
-  const last = days[days.length - 1];
-  const opts: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' };
-  const yearOpts: Intl.DateTimeFormatOptions = { ...opts, year: 'numeric' };
-
-  if (first.getMonth() === last.getMonth()) {
-    return `${first.toLocaleDateString(undefined, opts)} – ${last.getDate()}, ${last.getFullYear()}`;
-  }
-  return `${first.toLocaleDateString(undefined, opts)} – ${last.toLocaleDateString(undefined, yearOpts)}`;
 }
