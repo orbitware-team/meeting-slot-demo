@@ -5,7 +5,7 @@ import { BookingProvider } from '../features/booking/BookingProvider';
 import { Routes } from './routes';
 
 export function App() {
-  const [currentRoute, setCurrentRoute] = useState<'home' | 'availability'>('home');
+  const [currentRoute, setCurrentRoute] = useState<'home' | 'availability' | 'meeting'>('home');
 
   return (
     <LocaleProvider>

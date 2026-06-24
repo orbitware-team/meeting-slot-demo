@@ -2,9 +2,48 @@
 
 A calendar booking app that allows users to input availability and have the system propose valid meeting slots for multiple people without collisions.
 
+## Multi-Participant Booking
+
+The demo now includes a multi-participant booking feature that allows users to schedule meetings with multiple participants.
+
+### Meeting Booking Features
+
+- **Dedicated Meeting Mode**: Separate "Book Meeting" interface for multi-participant scheduling
+- **Participant Selection**: Choose 2-4 participants from available demo profiles
+- **Intersection Availability**: Automatically finds time slots that work for ALL selected participants
+- **Working Hours Intersection**: Calculates common working hours across all participants
+- **Visual Feedback**: Shows participant count and availability status
+- **Same Booking Rules**: Applies 1-hour minimum advance booking requirement
+- **Multi-Participant Bookings**: Stores all participant IDs in booking records
+
+### How Multi-Participant Booking Works
+
+1. **Select Participants**: Choose 2-4 participants from the available profiles
+2. **Automatic Calculation**: The system finds the intersection of:
+   - Working hours (latest start, earliest end)
+   - Working days (common days only)
+   - Busy intervals (combined from all participants)
+3. **View Common Slots**: See only time slots that work for everyone
+4. **Book Meeting**: Reserve a common slot for all selected participants
+5. **Booking Storage**: Creates a single booking with all participant IDs
+
+### Availability Intersection Logic
+
+The multi-participant availability system uses intersection logic:
+
+- **Working Hours**: Takes the most restrictive time range (latest start, earliest end)
+- **Working Days**: Only includes days when ALL participants work
+- **Busy Intervals**: Combines busy intervals from all participants
+- **Result**: Shows only slots where everyone is available
+
+Example:
+- Participant A: 9:00-17:00, Mon-Fri
+- Participant B: 8:00-16:00, Mon-Thu
+- **Intersection**: 9:00-16:00, Mon-Thu
+
 ## Local Booking Feature
 
-The demo now includes a local booking functionality that allows users to reserve available time slots. This is a simulated booking system for demonstration purposes.
+The demo also includes single-user local booking functionality that allows users to reserve available time slots. This is a simulated booking system for demonstration purposes.
 
 ### Booking Features
 
@@ -60,16 +99,24 @@ The booking system is designed to evolve with:
 src/
   app/
     App.tsx          # Main application component
-    routes.tsx       # Route handling
+    routes.tsx       # Route handling (home, availability, meeting)
   features/
     availability/
       components/    # Availability UI components
+        DayColumn.tsx
+        TimeGrid.tsx
+        UserSelector.tsx
+        WeekView.tsx              # Single-user availability view
+        ParticipantPicker.tsx     # Multi-participant selection
+        MeetingWeekView.tsx       # Multi-participant meeting view
       availability.types.ts
       availabilityEngine.ts      # Pure business logic for slot finding
       availabilityEngine.test.ts
       hooks/
         useAvailability.ts       # React hook for availability calculations
         useAvailability.test.ts  # Tests for availability hook
+        useMultiParticipantAvailability.ts  # Multi-participant availability
+        useMultiParticipantAvailability.test.ts
     booking/
       booking.types.ts            # Booking type definitions
       bookingContext.ts           # Booking React context
@@ -79,7 +126,8 @@ src/
       bookingUtils.test.ts        # Tests for booking utilities
       BookingProvider.test.tsx    # Tests for booking provider
       components/
-        BookingDialog.tsx         # Booking confirmation dialog
+        BookingDialog.tsx         # Single-user booking confirmation
+        MultiParticipantBookingDialog.tsx  # Multi-participant booking confirmation
     participants/
       participants.types.ts
     googleCalendar/
@@ -186,8 +234,9 @@ npm run build
 - Implement Google Calendar SSO integration
 - Add calendar availability import
 - Build UI components for availability management
-- Add participant management features
-- Implement multi-participant booking UI
 - Add backend persistence for bookings
 - Implement email notifications and invitations
 - Add recurring meeting support
+- Enhance multi-participant booking with conflict resolution
+- Add meeting duration customization
+- Implement calendar integration for multi-timezone meetings

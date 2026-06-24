@@ -10,18 +10,24 @@ export interface TranslationMessages {
     title: string;
     subtitle: string;
     viewAvailability: string;
+    bookMeeting: string;
   };
 
   // Navigation
   nav: {
     back: string;
     weeklyAvailability: string;
+    bookMeeting: string;
   };
 
   // User
   user: {
     viewingAs: string;
     guest: string;
+    selectParticipants: string;
+    selectedParticipants: string;
+    minParticipants: string;
+    maxParticipants: string;
   };
 
   // Calendar
@@ -45,6 +51,9 @@ export interface TranslationMessages {
     timezone: string;
     clearBookings: string;
     booked: string;
+    participants: string;
+    meetingFor: string;
+    noCommonSlots: string;
   };
 
   // Days

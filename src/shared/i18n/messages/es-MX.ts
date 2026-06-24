@@ -5,14 +5,20 @@ export const esMXMessages: TranslationMessages = {
     title: 'Demo de Meeting Slot',
     subtitle: 'Encuentra el momento perfecto para tu reunión — sin conflictos, sin complicaciones.',
     viewAvailability: 'Ver Disponibilidad',
+    bookMeeting: 'Reservar Reunión',
   },
   nav: {
     back: 'Regresar',
     weeklyAvailability: 'Disponibilidad Semanal',
+    bookMeeting: 'Reservar Reunión',
   },
   user: {
     viewingAs: 'Viendo como:',
     guest: 'Invitado',
+    selectParticipants: 'Seleccionar participantes',
+    selectedParticipants: 'Participantes seleccionados',
+    minParticipants: 'Selecciona al menos 2 participantes',
+    maxParticipants: 'Máximo 4 participantes permitidos',
   },
   calendar: {
     previousWeek: 'Semana anterior',
@@ -34,6 +40,9 @@ export const esMXMessages: TranslationMessages = {
     timezone: 'Zona horaria',
     clearBookings: 'Eliminar Reservas',
     booked: 'Reservado',
+    participants: 'Participantes',
+    meetingFor: 'Reunión para',
+    noCommonSlots: 'No hay horarios comunes disponibles para los participantes seleccionados.',
   },
   days: {
     mon: 'lun',

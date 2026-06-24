@@ -5,14 +5,20 @@ export const enUSMessages: TranslationMessages = {
     title: 'Meeting Slot Demo',
     subtitle: 'Find the perfect meeting time — no collisions, no hassle.',
     viewAvailability: 'View Availability',
+    bookMeeting: 'Book Meeting',
   },
   nav: {
     back: 'Back',
     weeklyAvailability: 'Weekly Availability',
+    bookMeeting: 'Book Meeting',
   },
   user: {
     viewingAs: 'Viewing as:',
     guest: 'Guest',
+    selectParticipants: 'Select participants',
+    selectedParticipants: 'Selected participants',
+    minParticipants: 'Select at least 2 participants',
+    maxParticipants: 'Maximum 4 participants allowed',
   },
   calendar: {
     previousWeek: 'Previous week',
@@ -34,6 +40,9 @@ export const enUSMessages: TranslationMessages = {
     timezone: 'Timezone',
     clearBookings: 'Clear Bookings',
     booked: 'Booked',
+    participants: 'Participants',
+    meetingFor: 'Meeting for',
+    noCommonSlots: 'No common available slots for selected participants.',
   },
   days: {
     mon: 'Mon',
