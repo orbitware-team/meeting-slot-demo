@@ -40,10 +40,12 @@
   align-items: center;
   gap: 1rem;
   margin-bottom: 0.5rem;
+  flex-wrap: wrap;
 }
 .availability-header h1 {
   font-size: 1.75rem;
   margin: 0;
+  flex: 1;
 }
 
 .back-btn {
@@ -321,6 +323,42 @@
 .slot-block__time {
   font-weight: 500;
   white-space: nowrap;
+}
+
+/* ── Locale selector ──────────────────────────── */
+.locale-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--text-h);
+  transition: all 0.15s;
+}
+
+.locale-selector:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.locale-selector:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.locale-selector__label {
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.locale-selector__current {
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 /* ── Responsive ───────────────────────────────── */
