@@ -53,4 +53,28 @@ export const enUS: TranslationKeys = {
     switchToEnglish: 'Switch to English',
     switchToSpanish: 'Switch to Spanish',
   },
+  booking: {
+    bookFirstAvailable: 'Book first available',
+    confirmBooking: 'Confirm Booking',
+    bookingSuccess: 'Time slot booked successfully.',
+    bookingSuccessMulti: (count: number) => `Meeting booked successfully with ${count} participants.`,
+    noValidSlots: 'No available slots with at least 1 hour advance notice.',
+    noValidSlotsMulti: (count: number) => `No available slots for all ${count} participants with at least 1 hour advance notice.`,
+    selectedSlot: 'Selected Slot',
+    duration: 'Duration',
+    timezone: 'Timezone',
+    cancel: 'Cancel',
+    resetAll: 'Reset All Bookings',
+    booked: 'Booked',
+  },
+  participants: {
+    selectParticipants: 'Select Participants',
+    selected: (count: number) => {
+      return count === 1 ? '1 participant selected' : `${count} participants selected`;
+    },
+    minRequired: 'At least 1 participant required',
+    maxReached: 'Maximum 4 participants',
+    participants: 'Participants',
+    availableFor: 'Available for',
+  },
 };

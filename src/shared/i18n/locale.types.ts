@@ -59,4 +59,26 @@ export type TranslationKeys = {
     switchToEnglish: string;
     switchToSpanish: string;
   };
+  booking: {
+    bookFirstAvailable: string;
+    confirmBooking: string;
+    bookingSuccess: string;
+    bookingSuccessMulti: (count: number) => string;
+    noValidSlots: string;
+    noValidSlotsMulti: (count: number) => string;
+    selectedSlot: string;
+    duration: string;
+    timezone: string;
+    cancel: string;
+    resetAll: string;
+    booked: string;
+  };
+  participants: {
+    selectParticipants: string;
+    selected: (count: number) => string;
+    minRequired: string;
+    maxReached: string;
+    participants: string;
+    availableFor: string;
+  };
 };

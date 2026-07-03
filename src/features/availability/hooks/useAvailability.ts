@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { findAvailableSlots } from '../availabilityEngine';
 import type { AvailableSlot } from '../availability.types';
 import type { DemoProfile } from '../../users/user.types';
+import type { TimeInterval } from '../../../shared/time/time.types';
 import { addDays } from '../../../shared/time/timeUtils';
 
 function getMonday(date: Date): Date {
@@ -23,6 +24,7 @@ export interface WeekAvailability {
 export function useAvailability(
   user: DemoProfile,
   weekOffset: number = 0,
+  bookingIntervals: TimeInterval[] = [],
 ): WeekAvailability {
   return useMemo(() => {
     const today = new Date();
@@ -37,10 +39,13 @@ export function useAvailability(
     const weekEnd = addDays(weekStart, 4);
     weekEnd.setHours(23, 59, 59, 999);
 
+    // Merge user's busy intervals with booking intervals
+    const allBusyIntervals = [...user.busyIntervals, ...bookingIntervals];
+
     const allSlots = findAvailableSlots({
       participants: [{ id: user.id, name: user.name }],
       workingHours: user.workingHours,
-      busyIntervals: user.busyIntervals,
+      busyIntervals: allBusyIntervals,
       meetingDuration: 30,
       dateRange: { start: weekStart, end: weekEnd },
     });
@@ -54,5 +59,5 @@ export function useAvailability(
     }
 
     return { weekStart, days, slotsByDay, allSlots };
-  }, [user, weekOffset]);
+  }, [user, weekOffset, bookingIntervals]);
 }
