@@ -3,34 +3,55 @@ import { useUser } from '../../users/useUser';
 import { useAvailability } from '../hooks/useAvailability';
 import { DayColumn } from './DayColumn';
 import { TimeGrid } from './TimeGrid';
+import { useTranslations, useLocale, formatWeekLabel, formatMessage } from '../../../shared/i18n';
+import { BookEarliestSlotButton, ClearBookingsButton } from '../../bookings/components';
 
 export function WeekView() {
-  const { currentUser } = useUser();
+  const { currentUser, demoProfiles, guestProfile } = useUser();
   const [weekOffset, setWeekOffset] = useState(0);
   const { days, slotsByDay, allSlots } = useAvailability(currentUser, weekOffset);
+  const t = useTranslations();
+  const { locale } = useLocale();
+  const [bookingKey, setBookingKey] = useState(0);
 
-  const weekLabel = formatWeekLabel(days);
+  const weekLabel = formatWeekLabel(days[0], days[days.length - 1], locale);
+  const slotsMessage = formatMessage(t.availableSlots, { count: allSlots.length });
+
+  const handleBookingCreated = () => {
+    // Force re-render to show updated availability
+    setBookingKey((prev) => prev + 1);
+  };
+
+  const availableProfiles = [...demoProfiles, guestProfile];
 
   return (
-    <div className="week-view">
+    <div className="week-view" key={bookingKey}>
       <div className="week-view__header">
-        <button className="week-nav-btn" onClick={() => setWeekOffset((o) => o - 1)} aria-label="Previous week">
+        <button className="week-nav-btn" onClick={() => setWeekOffset((o) => o - 1)} aria-label={t.previousWeek}>
           &larr;
         </button>
         <div className="week-view__title">
           <h2>{weekLabel}</h2>
           <p className="week-view__summary">
-            {allSlots.length} available slot{allSlots.length !== 1 ? 's' : ''} this week
+            {slotsMessage}
           </p>
         </div>
-        <button className="week-nav-btn" onClick={() => setWeekOffset((o) => o + 1)} aria-label="Next week">
+        <button className="week-nav-btn" onClick={() => setWeekOffset((o) => o + 1)} aria-label={t.nextWeek}>
           &rarr;
         </button>
         {weekOffset !== 0 && (
           <button className="week-nav-btn week-nav-btn--today" onClick={() => setWeekOffset(0)}>
-            Today
+            {t.today}
           </button>
         )}
+      </div>
+      <div className="week-view__controls">
+        <BookEarliestSlotButton
+          slots={allSlots}
+          user={currentUser}
+          onBookingCreated={handleBookingCreated}
+        />
+        <ClearBookingsButton />
       </div>
       <div className="week-view__grid">
         <TimeGrid user={currentUser} />
@@ -43,6 +64,8 @@ export function WeekView() {
                 date={day}
                 slots={slotsByDay.get(key) ?? []}
                 user={currentUser}
+                availableProfiles={availableProfiles}
+                onBookingCreated={handleBookingCreated}
               />
             );
           })}
@@ -50,17 +73,4 @@ export function WeekView() {
       </div>
     </div>
   );
-}
-
-function formatWeekLabel(days: Date[]): string {
-  if (days.length === 0) return '';
-  const first = days[0];
-  const last = days[days.length - 1];
-  const opts: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' };
-  const yearOpts: Intl.DateTimeFormatOptions = { ...opts, year: 'numeric' };
-
-  if (first.getMonth() === last.getMonth()) {
-    return `${first.toLocaleDateString(undefined, opts)} – ${last.getDate()}, ${last.getFullYear()}`;
-  }
-  return `${first.toLocaleDateString(undefined, opts)} – ${last.toLocaleDateString(undefined, yearOpts)}`;
 }

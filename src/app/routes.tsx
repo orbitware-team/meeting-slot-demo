@@ -1,4 +1,6 @@
 import { WeekView, UserSelector } from '../features/availability/components';
+import { LanguageSelector } from '../shared/i18n';
+import { useTranslations } from '../shared/i18n';
 
 type Route = 'home' | 'availability';
 
@@ -8,16 +10,19 @@ interface RoutesProps {
 }
 
 export function Routes({ currentRoute, setCurrentRoute }: RoutesProps) {
+  const t = useTranslations();
+
   switch (currentRoute) {
     case 'home':
       return (
         <div className="home-page">
-          <h1>Meeting Slot Demo</h1>
+          <LanguageSelector />
+          <h1>{t.appTitle}</h1>
           <p className="home-subtitle">
-            Find the perfect meeting time — no collisions, no hassle.
+            {t.appSubtitle}
           </p>
           <button className="primary-btn" onClick={() => setCurrentRoute('availability')}>
-            View Availability
+            {t.viewAvailability}
           </button>
         </div>
       );
@@ -26,9 +31,10 @@ export function Routes({ currentRoute, setCurrentRoute }: RoutesProps) {
         <div className="availability-page">
           <header className="availability-header">
             <button className="back-btn" onClick={() => setCurrentRoute('home')}>
-              &larr; Back
+              &larr; {t.back}
             </button>
-            <h1>Weekly Availability</h1>
+            <h1>{t.weeklyAvailability}</h1>
+            <LanguageSelector />
           </header>
           <UserSelector />
           <WeekView />
